@@ -1,0 +1,7 @@
+NOME: teste 1
+ENDERECO: teste1
+CIDADE: 
+ESTADO: 
+CEP: 
+CGC: 
+INSC: 

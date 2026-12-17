@@ -6,10 +6,28 @@ import { iniciar } from "./M.I/utils.js"
 import { consultarMercadoInterno } from "./M.I/consulta.js";
 
 
-
-
 async function Execute(){
-    console.log('\nEscolha qual opção deseja acessar: ');
+
+
+    
+        var nome = "teste";
+        var end = "rua teste, 4";
+        var cid = "teste teste";
+        var est = "teste, ts";
+        var cep = "0198234";
+        var cnpj = "298475093485";
+        var insc = "29834754";
+        var inscm = "20389823475";
+        var email = "teste@gmailllllllllllllllllllllllllllllllllllllll";
+        var fone = "596870598605986"
+        var obs = "0398503875608456908405"
+        var etiq = "-8409039586045860948560840"
+
+        var dados = [nome, end, cid, est, cep, cnpj, insc,inscm, email, fone, obs, etiq];
+
+
+        incluir(dados)
+   /* console.log('\nEscolha qual opção deseja acessar: ');
     console.log('1. CADASTRO');
     console.log('2. MERCADO INTERNO');
     
@@ -48,7 +66,7 @@ async function Execute(){
             
         break;
         
-    }
+    }*/
     
 }
 Execute();

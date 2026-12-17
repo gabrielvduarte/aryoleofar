@@ -11,9 +11,15 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "csv": "^6.6.4",
     "dbffile": "^1.14.1",
+    "docx": "^9.15.2",
     "exceljs": "^4.4.0",
+    "express": "^5.3.0",
     "readline-sync": "^1.4.10"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
   }
 }

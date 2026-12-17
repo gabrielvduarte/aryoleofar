@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ary Oleofar</title>
+<style>
+:root{--amarelo:#FFCD1B;--amarelo-escuro:#F2C65A;--preto:#141414;--branco:#fff;--cinza:#5c5c5c;--linha:#e6e6e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--preto);background:var(--branco);line-height:1.55}
+.topo{background:var(--amarelo);padding:28px 24px 0;border-bottom:26px solid var(--amarelo-escuro)}
+.marca{display:flex;align-items:center;gap:20px;max-width:1100px;margin:0 auto 24px;border-radius:50%}
+.logo{width:64px;height:64px;position:relative;flex:none}
+.logo i{position:absolute;top:0;bottom:0;width:2px;background:#f7f4f4;transform:skewX(-25deg)}
+.logo i:nth-child(1){left:14px}.logo i:nth-child(2){left:24px}.logo i:nth-child(3){left:34px}
+.logo b{position:absolute;right:6px;top:26px;width:20px;height:20px;border-radius:50%;background:#fff}
+h1{margin:0;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:600;color:#fff;letter-spacing:-.02em}
+.busca{display:flex;gap:14px;max-width:1100px;margin:0 auto 34px}
+.busca input{flex:1;min-width:0;border:0;border-radius:999px;padding:18px 28px;font:inherit;font-size:1.1rem;background:#fff}
+.busca button{border:0;border-radius:999px;padding:0 34px;font:inherit;font-size:1.1rem;background:var(--preto);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--preto);outline-offset:3px}
+.busca input:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--preto)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1100px;margin:0 auto}
+nav a{border:1.5px solid var(--preto);border-radius:999px;background:#fff;padding:10px 22px;color:var(--preto);text-decoration:none;font-size:1.1rem}
+nav a:hover{background:var(--preto);color:#fff}
+.seta{display:flex;justify-content:center;transform:translateY(31px)}
+.seta button{width:62px;height:62px;border-radius:50%;border:0;background:var(--preto);color:#fff;display:grid;place-items:center;font-size:1.6rem;cursor:pointer;transition:transform .25s}
+.seta button[aria-expanded=true]{transform:rotate(180deg)}
+.extra{margin-top:18px}
+.extra[hidden]{display:none}
+.extra a{font-size:.95rem;padding:8px 20px;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:90px 24px 60px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;padding:34px 0;border-top:2px solid var(--preto);scroll-margin-top:20px}
+section:first-of-type{border-top:0}
+section h2{margin:0;font-size:1.7rem;font-weight:600;letter-spacing:-.01em}
+section h2+p{margin:6px 0 0;color:var(--cinza)}
+.bolsa{padding-bottom:44px}
+.bolsa h2{margin:0;font-size:1.7rem;font-weight:600;letter-spacing:-.01em}
+.bolsa>p{margin:6px 0 22px;color:var(--cinza)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.cotacao{border:2px solid var(--preto);border-radius:18px;overflow:hidden;background:#fff}
+.cotacao h3{margin:0;padding:14px 18px;background:var(--amarelo);font-size:1.2rem;font-weight:600}
+.cotacao h3 small{display:block;font-weight:400;font-size:.85rem}
+.tabela{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:.85rem;color:var(--cinza)}
+.sobe{color:#0a6b2d}.desce{color:#b3261e}
+.nota{margin:14px 0 0;font-size:.85rem;color:var(--cinza)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.acoes a{flex:1 1 240px;text-align:center;padding:18px 28px;border-radius:999px;border:2px solid var(--preto);font-size:1.15rem;font-weight:600;text-decoration:none;color:#fff;background:var(--preto)}
+.acoes a+a{background:var(--amarelo);color:var(--preto)}
+.acoes a:hover{background:#fff;color:var(--preto)}
+.registros{padding-top:34px;border-top:2px solid var(--preto)}
+.registros h2{margin:0;font-size:1.7rem;font-weight:600;letter-spacing:-.01em}
+.registros>p{margin:6px 0 20px;color:var(--cinza)}
+.registros .tabela{border:2px solid var(--preto);border-radius:18px}
+.registros table{min-width:760px}
+.registros th,.registros td{text-align:left;white-space:normal;vertical-align:top;padding:13px 16px}
+.registros th{background:var(--amarelo);color:var(--preto);font-size:.9rem}
+.registros td.num{font-weight:700;white-space:nowrap}
+.registros tbody tr:hover{background:#fff6cf}
+ul{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--linha)}
+li a{display:flex;justify-content:space-between;gap:16px;padding:14px 4px;color:inherit;text-decoration:none}
+li a span:last-child{color:var(--cinza);font-size:.95rem;text-align:right}
+li a:hover{background:#fff6cf}
+.vazio{display:none;text-align:center;color:var(--cinza);padding:40px 0}
+footer{background:var(--preto);color:#fff;text-align:center;padding:26px 24px;font-size:.95rem}
+@media(max-width:720px){.busca{flex-direction:column}.busca button{padding:16px}section{grid-template-columns:1fr}li a{flex-direction:column;gap:2px}li a span:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seta button{transition:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <h1>Ary Oleofar</h1>
+  </div>
+  <form class="busca" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="Pesquisar" aria-label="Pesquisar no portal">
+    <button type="submit">Pesquisar</button>
+  </form>
+  <nav aria-label="Categorias">
+    <a href="#corretores">Corretores</a>
+    <a href="#cadastro">Cadastro</a>
+    <a href="#mercado-externo">Mercado Externo</a>
+    <a href="#execucao">Execução</a>
+    <a href="#mercado-interno">Mercado Interno</a>
+    <a href="#comissoes">Comissões</a>
+    <a href="#taxas">Taxas</a>
+  </nav>
+  <nav class="extra" id="extra" aria-label="Mais categorias" hidden>
+    <a href="#execucao">Execução</a>
+    <a href="#c-corrente">C/Corrente</a>
+    <a href="#mercado-externo">Mercado Externo</a>
+    <a href="#administracao">Administração</a>
+  </nav>
+  <div class="seta"><button type="button" id="mais" aria-expanded="false" aria-controls="extra" aria-label="Mostrar mais opções">&darr;</button></div>
+</header>
+
+<main id="conteudo">
+  <div class="bolsa" id="bolsa">
+    <h2>Bolsa de Chicago</h2>
+    <p>Soja, farelo e óleo de soja na CBOT (CME Group).</p>
+    <div class="cards" id="cotacoes"></div>
+    <p class="nota" id="nota"></p>
+    <div class="acoes">
+      <a href="cadastro.html#contrato">Cadastro de contrato</a>
+      <a href="cadastro.html#cliente">Cadastro de cliente</a>
+    </div>
+  </div>
+  <section id="corretores">
+    <div><h2>Corretores</h2><p>Quem atende e como falar com cada um.</p></div>
+    <ul>
+      <li><a href="#"><span>Lista de corretores ativos</span><span>Contatos</span></a></li>
+      <li><a href="#"><span>Corretores por região</span><span>Mapa</span></a></li>
+      <li><a href="#"><span>Como indicar um novo corretor</span><span>Passo a passo</span></a></li>
+    </ul>
+  </section>
+  <section id="cadastro">
+    <div><h2>Cadastro</h2><p>Documentos e etapas para entrar no sistema.</p></div>
+    <ul>
+      <li><a href="#"><span>Documentos necessários</span><span>Checklist</span></a></li>
+      <li><a href="#"><span>Como atualizar dados cadastrais</span><span>Passo a passo</span></a></li>
+      <li><a href="#"><span>Prazos de aprovação</span><span>Tabela</span></a></li>
+    </ul>
+  </section>
+  <section id="mercado-externo">
+    <div><h2>Mercado Externo</h2><p>Operações e regras para exportação.</p></div>
+    <ul>
+      <li><a href="#"><span>Regras de exportação</span><span>Guia</span></a></li>
+      <li><a href="#"><span>Documentos de embarque</span><span>Modelos</span></a></li>
+      <li><a href="#"><span>Câmbio e prazos de pagamento</span><span>Tabela</span></a></li>
+    </ul>
+  </section>
+  <section id="execucao">
+    <div><h2>Execução</h2><p>Como as ordens são enviadas e acompanhadas.</p></div>
+    <ul>
+      <li><a href="#"><span>Enviar uma ordem</span><span>Passo a passo</span></a></li>
+      <li><a href="#"><span>Acompanhar status da execução</span><span>Painel</span></a></li>
+      <li><a href="#"><span>Corrigir ou cancelar uma ordem</span><span>Guia</span></a></li>
+    </ul>
+  </section>
+  <section id="mercado-interno">
+    <div><h2>Mercado Interno</h2><p>Operações e regras para vendas no Brasil.</p></div>
+    <ul>
+      <li><a href="#"><span>Regras de negociação</span><span>Guia</span></a></li>
+      <li><a href="#"><span>Praças e horários</span><span>Tabela</span></a></li>
+      <li><a href="#"><span>Liquidação e entrega</span><span>Prazos</span></a></li>
+    </ul>
+  </section>
+  <section id="comissoes">
+    <div><h2>Comissões</h2><p>Valores, datas e pagamento.</p></div>
+    <ul>
+      <li><a href="#"><span>Tabela de comissões</span><span>Valores</span></a></li>
+      <li><a href="#"><span>Calendário de pagamento</span><span>Datas</span></a></li>
+      <li><a href="#"><span>Contestar um valor</span><span>Formulário</span></a></li>
+    </ul>
+  </section>
+  <section id="taxas">
+    <div><h2>Taxas</h2><p>Tudo o que é cobrado em cada operação.</p></div>
+    <ul>
+      <li><a href="#"><span>Tabela de taxas vigentes</span><span>Valores</span></a></li>
+      <li><a href="#"><span>Histórico de alterações</span><span>Lista</span></a></li>
+      <li><a href="#"><span>Simulador de custos</span><span>Calculadora</span></a></li>
+    </ul>
+  </section>
+  <section id="c-corrente">
+    <div><h2>C/Corrente</h2><p>Saldo, extratos e movimentações da conta.</p></div>
+    <ul>
+      <li><a href="#"><span>Consultar extrato</span><span>Passo a passo</span></a></li>
+      <li><a href="#"><span>Solicitar transferência</span><span>Formulário</span></a></li>
+      <li><a href="#"><span>Conciliação de lançamentos</span><span>Guia</span></a></li>
+    </ul>
+  </section>
+  <section id="administracao">
+    <div><h2>Administração</h2><p>Rotinas internas e acessos.</p></div>
+    <ul>
+      <li><a href="#"><span>Gerenciar acessos</span><span>Guia</span></a></li>
+      <li><a href="#"><span>Políticas internas</span><span>Documentos</span></a></li>
+      <li><a href="#"><span>Fale com a administração</span><span>Contato</span></a></li>
+    </ul>
+  </section>
+  <div class="registros" id="registros">
+    <h2>Registros</h2>
+    <p>Lista de cadastros. O número é gerado com a sequência e o ano (ex.: 001/26).</p>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Número</th><th>Nome</th><th>Endereço</th><th>Descrição</th></tr></thead>
+        <tbody id="reg-corpo"></tbody>
+      </table>
+    </div>
+    <p class="nota">Dados fictícios, apenas para visualização.</p>
+  </div>
+  <p class="vazio" id="vazio">Nada encontrado. Tente outra palavra.</p>
+</main>
+
+<footer>Ary Oleofar</footer>
+
+<script>
+(function(){
+  /* EDITE AQUI: preencha "ultimo" e "var" (variação do dia) de cada contrato e a data de atualização. */
+  var DADOS={
+    atualizado:"__/__/____",
+    fonte:"CBOT / CME Group",
+    produtos:[
+      {nome:"Soja",unid:"US$ por bushel",linhas:[
+        {c:"Jan/27",ultimo:null,var:null},{c:"Mar/27",ultimo:null,var:null},{c:"Mai/27",ultimo:null,var:null}]},
+      {nome:"Farelo de soja",unid:"US$ por tonelada curta",linhas:[
+        {c:"Dez/26",ultimo:null,var:null},{c:"Jan/27",ultimo:null,var:null},{c:"Mar/27",ultimo:null,var:null}]},
+      {nome:"Óleo de soja",unid:"centavos de dólar por libra",linhas:[
+        {c:"Dez/26",ultimo:null,var:null},{c:"Jan/27",ultimo:null,var:null},{c:"Mar/27",ultimo:null,var:null}]}
+    ]
+  };
+  function f(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  var html='';
+  DADOS.produtos.forEach(function(p){
+    html+='<div class="cotacao"><h3>'+p.nome+'<small>'+p.unid+'</small></h3><div class="tabela"><table><thead><tr><th>Contrato</th><th>Último</th><th>Var.</th><th>%</th></tr></thead><tbody>';
+    p.linhas.forEach(function(l){
+      var u='—',v='—',pc='—',cl='';
+      if(l.ultimo!=null){u=f(l.ultimo)}
+      if(l.ultimo!=null&&l.var!=null){
+        var seta=l.var>0?'▲ ':l.var<0?'▼ ':'';
+        cl=l.var>0?'sobe':l.var<0?'desce':'';
+        v=seta+f(Math.abs(l.var));
+        pc=f(l.var/(l.ultimo-l.var)*100)+'%';
+      }
+      html+='<tr><td>'+l.c+'</td><td>'+u+'</td><td class="'+cl+'">'+v+'</td><td class="'+cl+'">'+pc+'</td></tr>';
+    });
+    html+='</tbody></table></div></div>';
+  });
+  document.getElementById('cotacoes').innerHTML=html;
+  document.getElementById('nota').textContent='Fonte: '+DADOS.fonte+'. Atualizado em '+DADOS.atualizado+'.';
+})();
+(function(){
+  /* EDITE AQUI: cada registro tem sequência e ano; o número (ex.: 001/26) é montado automaticamente. */
+  var REGISTROS=[
+    {seq:6,ano:2026,nome:"Agropecuária Santa Aurora",endereco:"Rod. BR-163, km 212 – Sorriso/MT",descricao:"Contrato de venda de soja em grão, 800 t, entrega em janeiro"},
+    {seq:5,ano:2026,nome:"Cooperativa Vale Verde",endereco:"Av. Brasil, 1450 – Rondonópolis/MT",descricao:"Venda de farelo de soja, 300 t, pagamento em 30 dias"},
+    {seq:4,ano:2026,nome:"Óleos do Cerrado S.A.",endereco:"Rua das Palmeiras, 120 – Rio Verde/GO",descricao:"Compra de óleo de soja degomado, 50 t"},
+    {seq:3,ano:2026,nome:"Fazenda Três Irmãos",endereco:"Estrada Rural s/n – Cascavel/PR",descricao:"Cadastro de cliente produtor, venda antecipada da safra 26/27"},
+    {seq:2,ano:2026,nome:"Transportes Horizonte Ltda",endereco:"Av. dos Ipês, 88 – Londrina/PR",descricao:"Contrato de frete para embarque no porto de Paranaguá"},
+    {seq:1,ano:2026,nome:"Comercial Boa Safra",endereco:"Rua XV de Novembro, 905 – Uberaba/MG",descricao:"Venda de soja para o mercado interno, 200 t"},
+    {seq:187,ano:2025,nome:"Agro Norte Exportadora",endereco:"Av. Portuária, 3000 – Santos/SP",descricao:"Contrato de exportação de farelo, 1.000 t, embarque em dezembro"}
+  ];
+  var corpo=document.getElementById('reg-corpo');
+  function num(r){return String(r.seq).padStart(3,'0')+'/'+String(r.ano).slice(-2)}
+  REGISTROS.forEach(function(r){
+    var tr=document.createElement('tr');
+    [num(r),r.nome,r.endereco,r.descricao].forEach(function(t,i){
+      var td=document.createElement('td');
+      td.textContent=t;
+      if(i===0)td.className='num';
+      tr.appendChild(td);
+    });
+    corpo.appendChild(tr);
+  });
+})();
+(function(){
+  var mais=document.getElementById('mais'),extra=document.getElementById('extra');
+  mais.addEventListener('click',function(){
+    var abrir=mais.getAttribute('aria-expanded')!=='true';
+    mais.setAttribute('aria-expanded',abrir);
+    mais.setAttribute('aria-label',abrir?'Esconder opções':'Mostrar mais opções');
+    extra.hidden=!abrir;
+  });
+})();
+(function(){
+  var q=document.getElementById('q'),vazio=document.getElementById('vazio');
+  var secoes=[].slice.call(document.querySelectorAll('main section'));
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  q.addEventListener('input',function(){
+    var termo=norm(q.value.trim()),visiveis=0;
+    secoes.forEach(function(s){
+      var titulo=norm(s.querySelector('h2').textContent),acertos=0;
+      [].forEach.call(s.querySelectorAll('li'),function(li){
+        var ok=!termo||norm(li.textContent).indexOf(termo)>-1||titulo.indexOf(termo)>-1;
+        li.style.display=ok?'':'none';
+        if(ok)acertos++;
+      });
+      s.style.display=acertos?'':'none';
+      if(acertos)visiveis++;
+    });
+    var linhas=[].slice.call(document.querySelectorAll('#reg-corpo tr')),achou=0;
+    linhas.forEach(function(tr){
+      var ok=!termo||norm(tr.textContent).indexOf(termo)>-1;
+      tr.style.display=ok?'':'none';
+      if(ok)achou++;
+    });
+    document.getElementById('registros').style.display=achou?'':'none';
+    vazio.style.display=(visiveis||achou)?'none':'block';
+  });
+})();
+</script>
+</body>
+</html>

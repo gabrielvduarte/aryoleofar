@@ -1,0 +1,7 @@
+NOME: teste
+ENDERECO: rua teste, 4
+CIDADE: teste teste
+ESTADO: teste, ts
+CEP: 0198234
+CGC: 298475093485
+INSC: 29834754

@@ -1,0 +1,7 @@
+NOME: teste de inclusão de cadastro
+ENDERECO: rua teste, 1
+CIDADE: teste, TS 
+ESTADO: SP
+CEP: 09824-290
+CGC: 198.358.329/4665-43
+INSC: teste 1

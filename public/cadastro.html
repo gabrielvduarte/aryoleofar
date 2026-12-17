@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro – Ary Oleofar</title>
+<style>
+:root{--amarelo:#FFCD1B;--amarelo-escuro:#F2C65A;--preto:#141414;--branco:#fff;--cinza:#5c5c5c;--linha:#e6e6e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--preto);background:var(--branco);line-height:1.55}
+.topo{background:var(--amarelo);padding:28px 24px 32px;border-bottom:26px solid var(--amarelo-escuro)}
+.marca{display:flex;align-items:center;gap:20px;max-width:1000px;margin:0 auto 26px}
+.logo{width:64px;height:64px;position:relative;flex:none}
+.logo i{position:absolute;top:0;bottom:0;width:2px;background:#fff;transform:skewX(-25deg)}
+.logo i:nth-child(1){left:14px}.logo i:nth-child(2){left:24px}.logo i:nth-child(3){left:34px}
+.logo b{position:absolute;right:6px;top:26px;width:20px;height:20px;border-radius:50%;background:#fff}
+h1{margin:0;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:600;color:#fff;letter-spacing:-.02em}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1000px;margin:0 auto}
+nav a,nav button{border:1.5px solid var(--preto);border-radius:999px;background:#fff;padding:10px 24px;color:var(--preto);text-decoration:none;font:inherit;font-size:1.1rem;cursor:pointer}
+nav a:hover,nav button:hover,nav button[aria-selected=true]{background:var(--preto);color:#fff}
+:focus-visible{outline:3px solid var(--preto);outline-offset:3px}
+main{max-width:1000px;margin:0 auto;padding:44px 24px 60px}
+h2{margin:0;font-size:1.7rem;font-weight:600;letter-spacing:-.01em}
+.num{margin:6px 0 24px;color:var(--cinza)}
+.num b{color:var(--preto);font-size:1.1rem}
+.painel[hidden]{display:none}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+label.larga{grid-column:1/-1}
+input,select,textarea{font:inherit;font-weight:400;font-size:1rem;padding:13px 16px;border:2px solid var(--preto);border-radius:14px;background:#fff;color:var(--preto);width:100%}
+textarea{resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;box-shadow:0 0 0 4px var(--amarelo)}
+.enviar{margin-top:26px;border:0;border-radius:999px;background:var(--preto);color:#fff;font:inherit;font-size:1.15rem;font-weight:600;padding:16px 40px;cursor:pointer}
+.enviar:hover{background:#333}
+.aviso{margin:22px 0 0;padding:14px 18px;border-radius:14px;background:#fff6cf;border:2px solid var(--amarelo);font-weight:600}
+.aviso:empty{display:none}
+.aviso.erro{background:#fff1eb;border-color:#b43515;color:#842607}
+#confirmacao{width:min(420px,calc(100% - 32px));padding:30px 24px;border:0;border-radius:20px;color:var(--preto);text-align:center;box-shadow:0 16px 60px #0003}
+#confirmacao::backdrop{background:rgb(0 0 0 / 45%)}
+#confirmacao svg{display:block;margin:0 auto 16px}
+#confirmacao .falha,#confirmacao.erro .sucesso{display:none}
+#confirmacao.erro .falha{display:inline}
+#confirmacao.erro circle{fill:#ffe4da}
+#confirmacao.erro #alerta-salvo{color:#842607}
+#confirmacao h2{font-size:1.45rem;line-height:1.25}
+#confirmacao p{margin:10px 0 0;color:var(--cinza);overflow-wrap:anywhere}
+#confirmacao strong{color:var(--preto);font-variant-numeric:tabular-nums}
+#confirmacao button{margin-top:24px;background:var(--preto);color:white;border:0;border-radius:999px;padding:12px 48px;font:inherit;font-weight:600;cursor:pointer}
+#confirmacao button:focus-visible{outline-color:var(--amarelo)}
+.recentes{margin-top:54px;padding-top:34px;border-top:2px solid var(--preto)}
+.recentes .tabela{overflow-x:auto;border:2px solid var(--preto);border-radius:18px;margin-top:18px}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:.95rem}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linha)}
+th{background:var(--amarelo);font-size:.9rem}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:700;white-space:nowrap}
+.vazio{padding:18px 16px;color:var(--cinza)}
+.nota{font-size:.85rem;color:var(--cinza);margin:12px 0 0}
+.limpar{background:none;border:0;padding:0;font:inherit;font-size:.85rem;color:var(--cinza);text-decoration:underline;cursor:pointer}
+.codigo textarea{resize:none;background:#fff6cf;font-weight:700;font-size:1.4rem;letter-spacing:.06em;cursor:default}
+.caps{text-transform:uppercase}
+details.dbf{margin-top:30px;border:2px solid var(--preto);border-radius:18px;padding:16px 20px}
+details.dbf summary{cursor:pointer;font-weight:600}
+details.dbf p{margin:12px 0 0;color:var(--cinza);font-size:.95rem}
+.botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.botoes button,.botoes label.arq{border:2px solid var(--preto);border-radius:999px;background:#fff;color:var(--preto);padding:10px 20px;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;display:inline-block}
+.botoes button:hover,.botoes label.arq:hover{background:var(--amarelo)}
+.botoes input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.botoes label.arq:focus-within{box-shadow:0 0 0 4px var(--amarelo)}
+.bd{border:2px solid var(--preto);border-radius:18px;padding:6px 20px;margin-bottom:34px}
+.bd-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 0}
+.bd-linha+.bd-linha{border-top:1px solid var(--linha)}
+.bd-linha span{font-weight:600}
+.bd-linha span.ok::before{content:"\2713  ";color:#0a6b2d}
+.bd-linha button{border:2px solid var(--preto);border-radius:999px;background:#fff;color:var(--preto);padding:8px 18px;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.bd-linha button:hover{background:var(--amarelo)}
+.enviar:disabled{opacity:.5;cursor:wait}
+@media(max-width:720px){.grade{grid-template-columns:1fr}.enviar{width:100%}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <h1>Cadastro</h1>
+  </div>
+  <nav aria-label="Navegação do cadastro">
+    <a href="ary-oleofar.html">&larr; Início</a>
+    <button type="button" role="tab" data-aba="cliente" aria-selected="true">Cliente</button>
+    <button type="button" role="tab" data-aba="contrato" aria-selected="false">Contrato</button>
+  </nav>
+</header>
+
+<main>
+  
+
+  <form class="painel" id="form-cliente" data-tipo="cliente" action="http://localhost:8000/salvar.php" method="post">
+    <h2>Cadastro de cliente</h2>
+    <p class="num">O código é gerado pelo sistema e não pode ser editado.</p>
+    <div class="grade">
+      <label class="larga codigo">Código (automático) <textarea id="codigo" name="codigo" rows="1" readonly tabindex="-1" aria-readonly="true" disabled></textarea></label>
+      <label class="larga">Nome *<input class="caps" id="name" name="nome" maxlength="50" required autocomplete="off"></label>
+      <label class="larga">Endereço<input class="caps" id="end" name="endereco" maxlength="50" placeholder="Rua, número, bairro"></label>
+      <label>Cidade<input class="caps" id="cid" name="cidade" maxlength="30"></label>
+      <label>Estado
+        <select name="estado" id="est"><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
+      </label>
+      <label>CEP<input name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" id="cep"></label>
+      <label>CGC (CNPJ)<input name="cgc" inputmode="numeric" maxlength="19" placeholder="000.000.000/0000-00" id="cnpj"></label>
+      <label>Inscrição estadual (INSC)<input name="insc" maxlength="18" id="insc"></label>
+      <label>Inscrição municipal (INSCM)<input name="inscm" maxlength="8" id="inscm"></label>
+      <label class="larga">E-mail<input type="email" name="email" maxlength="40" id="email"></label>
+      <label>Telefone (FONE) <input type="tel" name="fone" id="fone" placeholder="(00) 00000-0000"></label>
+      <label>Etiqueta (ETIQ)<input class="caps" name="etiq" id="etiq"></label>
+      <label class="larga">Observações (OBS)<textarea class="caps" name="obs" id="obs" rows="3"></textarea></label>
+    </div>
+    <button class="enviar" type="submit">Salvar cliente</button>
+
+  </form>
+
+  <form class="painel" id="form-contrato" data-tipo="contrato" hidden>
+    <h2>Cadastro de contrato</h2>
+    <p class="num">Número: <b id="num-contrato"></b></p>
+    <div class="grade">
+      <label>Cliente *<input name="cliente" list="lista-clientes" required autocomplete="off"></label>
+      <label>Produto *
+        <select name="produto" required>
+          <option value="">Selecione</option>
+          <option>Soja</option>
+          <option>Farelo de soja</option>
+          <option>Óleo de soja</option>
+        </select>
+      </label>
+      <label>Mercado *
+        <select name="mercado" required>
+          <option value="">Selecione</option>
+          <option>Interno</option>
+          <option>Externo</option>
+        </select>
+      </label>
+      <label>Corretor<input name="corretor"></label>
+      <label>Quantidade *<input type="number" name="quantidade" min="0" step="any" required></label>
+      <label>Unidade
+        <select name="unidade"><option>toneladas</option><option>sacas de 60 kg</option></select>
+      </label>
+      <label>Preço<input type="number" name="preco" min="0" step="0.01"></label>
+      <label>Moeda
+        <select name="moeda"><option>R$</option><option>US$</option></select>
+      </label>
+      <label>Data de entrega<input type="date" name="entrega"></label>
+      <label class="larga">Descrição<textarea name="descricao" rows="3"></textarea></label>
+    </div>
+    <datalist id="lista-clientes"></datalist>
+    <button class="enviar" type="button">Salvar contrato</button>
+  </form>
+
+  <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+  <section class="recentes" aria-labelledby="t-recentes">
+    <h2 id="t-recentes">Últimos cadastros</h2>
+    <div class="tabela">
+      <table>
+        <thead><tr><th>Código</th><th>Nome</th><th>Cidade / UF</th><th>CGC</th></tr></thead>
+        <tbody id="corpo"></tbody>
+      </table>
+      <p class="vazio" id="vazio">Os clientes salvos nesta tela aparecerão aqui.</p>
+      <blockquote></blockquote>
+    </div>
+    <p class="nota">Os clientes são gravados no CADCLI.xlsx. Os contratos ainda ficam só neste navegador (teste). <button type="button" class="limpar" id="limpar">Limpar contratos de teste</button></p>
+  </section>
+</main>
+
+<dialog id="confirmacao" aria-labelledby="titulo-salvo" aria-describedby="resumo-salvo alerta-salvo">
+  <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+    <circle cx="26" cy="26" r="26" fill="var(--amarelo)"/>
+    <path class="sucesso" d="M15 26l7 7 15-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="falha" d="M26 14v14m0 9v.2" fill="none" stroke="#842607" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <h2 id="titulo-salvo">Cliente salvo com sucesso!</h2>
+  <p id="resumo-salvo">Código do cliente <strong id="codigo-salvo"></strong></p>
+  <p id="alerta-salvo" hidden></p>
+  <button type="button" autofocus>OK</button>
+</dialog>
+
+<script>
+const form = document.getElementById('form-cliente');
+const botao = form.querySelector('.enviar');
+const aviso = document.getElementById('aviso');
+const codigo = document.getElementById('codigo');
+const corpo = document.getElementById('corpo');
+let versao = '';
+let enviando = false;
+
+const confirmacao = document.getElementById('confirmacao');
+confirmacao.querySelector('button').addEventListener('click', () => confirmacao.close());
+
+// Não deixe a recarga automática do Live Server apagar a resposta do PHP.
+window.navigation?.addEventListener('navigate', evento => {
+    if (evento.navigationType === 'reload' && evento.cancelable && !evento.userInitiated
+        && (enviando || confirmacao.open)) {
+        evento.preventDefault();
+    }
+});
+
+function mostrarConfirmacao(numero, alerta) {
+    const falha = numero == null;
+    const titulo = falha ? 'Cadastro não confirmado' : 'Cliente salvo com sucesso!';
+    confirmacao.classList.toggle('erro', falha);
+    document.getElementById('titulo-salvo').textContent = titulo;
+    document.getElementById('resumo-salvo').hidden = falha;
+    document.getElementById('codigo-salvo').textContent = numero ?? '';
+    const mensagem = document.getElementById('alerta-salvo');
+    mensagem.textContent = alerta || '';
+    mensagem.hidden = !alerta;
+    if (typeof confirmacao.showModal === 'function') confirmacao.showModal();
+    else window.alert(titulo + (falha ? '' : ' Código ' + numero) + (alerta ? '\n' + alerta : ''));
+}
+
+function informar(texto, erro = false) {
+    aviso.textContent = texto;
+    aviso.classList.toggle('erro', erro);
+}
+
+async function acessarPHP(dados) {
+    const resposta = await fetch(form.action, {
+        method: dados ? 'POST' : 'GET',
+        headers: { 'X-Cadastro': 'cliente' },
+        body: dados,
+        cache: 'no-store'
+    }).catch(() => {
+        throw new Error('Falha ao acessar o PHP em localhost:8000. Confira se o servidor está ligado e se o formulário está aberto na porta 5500.');
+    });
+
+    if (!resposta.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('O salvar.php da porta 8000 respondeu sem JSON (HTTP ' + resposta.status + '). Confira se o PHP está usando a pasta public atualizada.');
+    }
+    const retorno = await resposta.json();
+    if (typeof retorno.versao === 'string') versao = retorno.versao;
+    if (!resposta.ok || retorno.erro) throw new Error(retorno.erro || 'O cadastro não foi confirmado.');
+    return retorno;
+}
+
+function adicionarNaTabela(dados, numero) {
+    const linha = corpo.insertRow(0);
+    const local = [dados.get('cidade'), dados.get('estado')].filter(Boolean).join(' / ');
+    for (const valor of [numero, dados.get('nome'), local, dados.get('cgc')]) {
+        linha.insertCell().textContent = valor;
+    }
+    if (corpo.rows.length > 10) corpo.deleteRow(-1);
+    document.getElementById('vazio').hidden = true;
+}
+
+async function recuperarPendente() {
+    try {
+        const { pendente } = await acessarPHP();
+        if (!pendente) return;
+        if ([...new FormData(form).values()].some(Boolean)) {
+            versao = '';
+            informar('Existe uma ficha pendente. Recarregue a página para recuperá-la antes de salvar.', true);
+            return;
+        }
+        for (const [nome, valor] of Object.entries(pendente)) {
+            const campo = form.elements.namedItem(nome);
+            if (campo && !campo.disabled) campo.value = valor;
+        }
+        informar('Ficha recuperada do TXT. Antes de salvar, confira se o cliente já está no CADCLI.xlsx para evitar duplicidade.');
+    } catch (erro) {
+        informar(erro.message, true);
+    }
+}
+
+const inicio = recuperarPendente();
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (enviando || confirmacao.open) return;
+    enviando = true;
+    await inicio;
+    const dados = new FormData(form);
+    dados.set('versao', versao);
+    codigo.value = '';
+    botao.disabled = true;
+    botao.textContent = 'Salvando…';
+    informar('Gravando o cliente no CADCLI.xlsx…');
+    try {
+        const retorno = await acessarPHP(dados);
+        if (!retorno.codigo && retorno.codigo !== 0) throw new Error('O cadastro não devolveu um código.');
+        versao = '';
+        adicionarNaTabela(dados, retorno.codigo);
+        form.reset();
+        codigo.value = retorno.codigo;
+        informar(retorno.aviso || 'Cliente cadastrado com o código ' + retorno.codigo + '.');
+        mostrarConfirmacao(retorno.codigo, retorno.aviso);
+    } catch (erro) {
+        informar(erro.message, true);
+        mostrarConfirmacao(null, erro.message);
+    } finally {
+        enviando = false;
+        botao.disabled = false;
+        botao.textContent = 'Salvar cliente';
+        aviso.scrollIntoView({block: 'nearest'});
+    }
+});
+</script>
+</body>
+</html>
